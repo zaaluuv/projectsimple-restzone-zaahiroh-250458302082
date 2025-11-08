@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zona Istirahat Digital</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+</head>
+
+<body class="antialiased">
+    
+    <div class="main-content">
+        <header style="margin-bottom: 2.5rem;">
+            <h1 style="font-size: 2.25rem; font-weight: 800; color: var(--accent); margin-bottom: 0.5rem;">ZONA ISTIRAHAT DIGITAL</h1>
+            <p style="font-size: 1.125rem; color: var(--text-muted);">Audio untuk rileks, dan tontonan seru!</p>
+        </header>
+
+        <!-- Konten Utama: Audio Player dan Video Player -->
+        <div class="main-layout">
+            
+            <!-- === Container Satu: Audio Player (Kartu Musik) === -->
+            <div class="containerSatu">
+                
+                <!-- Judul dengan Background -->
+                <h2 class="card-title">
+                    <span>Soundtrack Hening</span>
+                </h2>
+
+                <div class="audio-cover-wrapper">
+                    <img class="cover-img" 
+                         src="https://i.pinimg.com/1200x/14/86/75/148675cbda276b8d3b775f14c00454d1.jpg" 
+                         alt="Album Cover Royalston - Sound of Rain">
+                </div>
+
+                <div class="info" style="text-align: center; margin-bottom: 1.5rem;">
+                    <h1>Sound of Rain</h1>
+                    <h4>Nature</h4>
+                </div>
+
+                <!-- Kontrol Audio -->
+                <audio controls class="audio-player">
+                    <source src="SoundOfRain.mp3" type="audio/mpeg">
+                </audio>
+            </div>
+
+            <!-- === Container Dua: Video Player (Kartu Video) === -->
+            <div class="containerDua">
+
+                <h1 class="card-title">
+                    <span>Detective Conan Eps 587</span>
+                </h1>
+                
+                <div class="video-wrapper">
+                    <video controls id="detectiveConan">
+                        <source type="video/mp4" src="DETECTIVE CONAN Eps 587 RAHASIA MAHAKARYA YANG HILANG.mp4">
+                        Browser Anda tidak mendukung elemen video.
+                    </video>
+                </div>
+            
+                <div class="button-group">
+                    <button onclick="playPause()" class="btn btn-primary">
+                        Play / Pause
+                    </button>
+                    <button onclick="Zoom()" class="btn btn-secondary">
+                        Zoom (800px)
+                    </button>
+                    <button onclick="Normal()" class="btn btn-secondary">
+                        Normal (400px)
+                    </button>
+                    <button onclick="Small()" class="btn btn-secondary">
+                        Small (200px)
+                    </button>
+                </div>
+                
+                <!-- SPOILER Box menggunakan bg-subtle agar berbeda dengan warna kartu utama -->
+                <div class="spoiler-box">
+                    <h2>⚠ SPOILER & SINOPSIS ⚠</h2>
+                    <p>
+                        Dalam episode 587 Detective Conan yang berjudul "Tanduk Kirin yang Hilang dalam Kegelapan", Kaito Kid mencuri tanduk Kirin dari sebuah kuil. Kid membuat jebakan dengan mematikan lampu dan meledakkan jendela, menyebabkan angin kencang masuk. Sementara itu, Detektif Cilik melindungi alas, dan pilar tengah kuil terbuka. Ketika listrik kembali, tanduk Kirin hilang, Conan terkena taser, dan kartu Kid ditemukan di keempat alas. Jirokichi Suzuki mengungkapkan bahwa kuil itu diperkuat dengan baja dan alarm akan berbunyi jika Kid keluar melalui pintu. Conan menyimpulkan bahwa Kid pasti menyamar di dalam kuil dan ada cara lain untuk membuka pilar, yang terungkap melalui pesan di pilar.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript untuk Kontrol Video -->
+    <script>
+        // Inisialisasi video element setelah DOM dimuat
+        const video2 = document.getElementById("detectiveConan");
+
+        // Fungsi Play/Pause
+        function playPause() {
+            if (video2.paused) {
+                video2.play();
+                console.log("Video diputar.");
+            } else {
+                video2.pause();
+                console.log("Video dijeda.");
+            }
+        }
+        
+        // Fungsi Zoom
+        function Zoom() {
+            // Mengatur lebar video untuk Zoom
+            video2.style.maxWidth = '800px'; 
+            console.log("Video di-zoom (800px).");
+        }
+
+        // Fungsi Normal
+        function Normal() {
+            // Mengatur lebar video ke Normal
+            video2.style.maxWidth = '400px'; 
+            console.log("Video ke ukuran normal (400px).");
+        }
+
+        function Small() {
+            // Mengatur lebar video ke Small
+            video2.style.maxWidth = '200px'; 
+            console.log("Video diperkecil (200px).");
+        }
+        
+        // Menyesuaikan lebar video pada saat resize (agar responsif)
+        window.addEventListener('resize', function() {
+            // Logika sederhana: jika ukuran video saat ini adalah 400px, pertahankan 100% dari kontainer
+            if (video2.style.maxWidth === '400px' || video2.style.maxWidth === '100%' || !video2.style.maxWidth) {
+                 video2.style.maxWidth = '100%';
+            }
+        });
+        
+        // Set lebar awal video agar responsif saat dimuat pertama kali
+        document.addEventListener('DOMContentLoaded', () => {
+             video2.style.maxWidth = '400px';
+        });
+    </script>
+</body>
+</html>
